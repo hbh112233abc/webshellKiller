@@ -1,0 +1,35 @@
+rules:
+  - id: AST-001
+    name: "Dynamic function call"
+    type: ast
+    severity: high
+    description: "Detects function calls where the function name is a variable or expression"
+    weight: 0.7
+
+  - id: AST-002
+    name: "Variable variable assignment"
+    type: ast
+    severity: medium
+    description: "Detects assignments using variable variables ($$var = ...)"
+    weight: 0.5
+
+  - id: AST-003
+    name: "Dynamic include path"
+    type: ast
+    severity: high
+    description: "Detects include/require with non-literal path expressions"
+    weight: 0.6
+
+  - id: AST-004
+    name: "Eval in conditional"
+    type: ast
+    severity: critical
+    description: "Detects eval() used within conditional expressions"
+    weight: 0.9
+
+  - id: AST-005
+    name: "Nested function definition"
+    type: ast
+    severity: medium
+    description: "Detects function definitions inside other functions (code generation)"
+    weight: 0.4

@@ -1,0 +1,27 @@
+rules:
+  - id: ENT-001
+    name: "High entropy string"
+    type: entropy
+    severity: medium
+    threshold: 4.5
+    min_length: 50
+    description: "Detects high entropy strings which may indicate encoded/encrypted payloads"
+    weight: 0.5
+
+  - id: ENT-002
+    name: "Very high entropy string"
+    type: entropy
+    severity: high
+    threshold: 5.5
+    min_length: 30
+    description: "Detects very high entropy strings strongly indicative of obfuscated data"
+    weight: 0.7
+
+  - id: ENT-003
+    name: "Critical entropy string"
+    type: entropy
+    severity: critical
+    threshold: 6.0
+    min_length: 20
+    description: "Detects near-random entropy levels typical of encrypted webshell payloads"
+    weight: 0.9

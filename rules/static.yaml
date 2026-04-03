@@ -1,0 +1,96 @@
+rules:
+  - id: STA-001
+    name: "Short PHP tag"
+    type: static
+    severity: medium
+    pattern: '<\?'
+    description: "Detects PHP short open tag which may indicate obfuscated entry"
+    weight: 0.3
+
+  - id: STA-002
+    name: "No HTML output"
+    type: static
+    severity: low
+    pattern: '^\s*<\?php\s*$'
+    description: "PHP file with no HTML output may be a pure logic webshell"
+    weight: 0.2
+
+  - id: STA-003
+    name: "Error suppression"
+    type: static
+    severity: low
+    pattern: '@\s*\w+\s*\('
+    description: "Detects error suppression operator @ used to hide warnings"
+    weight: 0.2
+
+  - id: STA-004
+    name: "Long single line"
+    type: static
+    severity: low
+    pattern: '.{500,}'
+    description: "Detects extremely long lines which may contain obfuscated code"
+    weight: 0.3
+
+  - id: STA-005
+    name: "Hex string concatenation"
+    type: static
+    severity: medium
+    pattern: '(?:0x[0-9a-fA-F]+|\x22\\x[0-9a-fA-F]{2}\x22)'
+    description: "Detects hex-encoded strings used for obfuscation"
+    weight: 0.5
+
+  - id: STA-006
+    name: "Chr() string building"
+    type: static
+    severity: medium
+    pattern: '\bchr\s*\(\s*\d+\s*\)'
+    description: "Detects chr() calls used to build strings character by character"
+    weight: 0.5
+
+  - id: STA-007
+    name: "Variable variables"
+    type: static
+    severity: high
+    pattern: '\$\$\w+'
+    description: "Detects variable variables ($$var) used for dynamic code"
+    weight: 0.6
+
+  - id: STA-008
+    name: "String as function name"
+    type: static
+    severity: high
+    pattern: '\$\w+\s*\('
+    description: "Detects variable used as function name for dynamic invocation"
+    weight: 0.6
+
+  - id: STA-009
+    name: "Goto statement"
+    type: static
+    severity: medium
+    pattern: '\bgoto\s+\w+'
+    description: "Detects goto used for control flow obfuscation"
+    weight: 0.4
+
+  - id: STA-010
+    name: "Global keyword abuse"
+    type: static
+    severity: low
+    pattern: '\bglobal\s+\$\w+'
+    description: "Detects global keyword for variable scope manipulation"
+    weight: 0.2
+
+  - id: STA-011
+    name: "Die/exit obfuscation"
+    type: static
+    severity: low
+    pattern: '\b(?:die|exit)\s*\('
+    description: "Detects die/exit used to suppress output after execution"
+    weight: 0.2
+
+  - id: STA-012
+    name: "Comment with code"
+    type: static
+    severity: low
+    pattern: '/\*.*\*/'
+    description: "Detects inline comments that may contain hidden code markers"
+    weight: 0.1

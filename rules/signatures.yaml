@@ -1,0 +1,200 @@
+rules:
+  - id: SIG-001
+    name: "eval() execution"
+    type: signature
+    severity: critical
+    pattern: '\beval\s*\('
+    description: "Detects eval() function calls commonly used to execute dynamic code"
+    weight: 0.8
+
+  - id: SIG-002
+    name: "assert() execution"
+    type: signature
+    severity: critical
+    pattern: '\bassert\s*\('
+    description: "Detects assert() function used to execute arbitrary code"
+    weight: 0.8
+
+  - id: SIG-003
+    name: "system() command execution"
+    type: signature
+    severity: high
+    pattern: '\bsystem\s*\('
+    description: "Detects system() call for OS command execution"
+    weight: 0.7
+
+  - id: SIG-004
+    name: "passthru() command execution"
+    type: signature
+    severity: high
+    pattern: '\bpassthru\s*\('
+    description: "Detects passthru() call for raw OS command output"
+    weight: 0.7
+
+  - id: SIG-005
+    name: "shell_exec() command execution"
+    type: signature
+    severity: high
+    pattern: '\bshell_exec\s*\('
+    description: "Detects shell_exec() call for shell command execution"
+    weight: 0.7
+
+  - id: SIG-006
+    name: "exec() command execution"
+    type: signature
+    severity: high
+    pattern: '\bexec\s*\('
+    description: "Detects exec() call for command execution"
+    weight: 0.7
+
+  - id: SIG-007
+    name: "popen() process execution"
+    type: signature
+    severity: high
+    pattern: '\bpopen\s*\('
+    description: "Detects popen() call for process execution"
+    weight: 0.6
+
+  - id: SIG-008
+    name: "proc_open() process execution"
+    type: signature
+    severity: high
+    pattern: '\bproc_open\s*\('
+    description: "Detects proc_open() for advanced process control"
+    weight: 0.7
+
+  - id: SIG-009
+    name: "base64_decode() obfuscation"
+    type: signature
+    severity: medium
+    pattern: '\bbase64_decode\s*\('
+    description: "Detects base64_decode() commonly used to obfuscate payloads"
+    weight: 0.4
+
+  - id: SIG-010
+    name: "gzinflate() obfuscation"
+    type: signature
+    severity: medium
+    pattern: '\bgzinflate\s*\('
+    description: "Detects gzinflate() used in compressed payload unpacking"
+    weight: 0.4
+
+  - id: SIG-011
+    name: "str_rot13() obfuscation"
+    type: signature
+    severity: medium
+    pattern: '\bstr_rot13\s*\('
+    description: "Detects str_rot13() encoding used for obfuscation"
+    weight: 0.3
+
+  - id: SIG-012
+    name: "preg_replace /e modifier"
+    type: signature
+    severity: critical
+    pattern: '\bpreg_replace\s*\([^)]*\/e'
+    description: "Detects preg_replace with /e modifier for code execution"
+    weight: 0.9
+
+  - id: SIG-013
+    name: "create_function() dynamic code"
+    type: signature
+    severity: critical
+    pattern: '\bcreate_function\s*\('
+    description: "Detects create_function() for dynamic code generation"
+    weight: 0.8
+
+  - id: SIG-014
+    name: "file_put_contents() write"
+    type: signature
+    severity: medium
+    pattern: '\bfile_put_contents\s*\('
+    description: "Detects file_put_contents() used to write malicious files"
+    weight: 0.3
+
+  - id: SIG-015
+    name: "fopen() file access"
+    type: signature
+    severity: low
+    pattern: '\bfopen\s*\('
+    description: "Detects fopen() for file access"
+    weight: 0.2
+
+  - id: SIG-016
+    name: "include() with variable"
+    type: signature
+    severity: high
+    pattern: '\binclude\s*\(\s*\$'
+    description: "Detects dynamic include with variable (potential LFI)"
+    weight: 0.6
+
+  - id: SIG-017
+    name: "require() with variable"
+    type: signature
+    severity: high
+    pattern: '\brequire\s*\(\s*\$'
+    description: "Detects dynamic require with variable (potential LFI)"
+    weight: 0.6
+
+  - id: SIG-018
+    name: "call_user_func() dynamic call"
+    type: signature
+    severity: high
+    pattern: '\bcall_user_func\s*\('
+    description: "Detects call_user_func() for dynamic function invocation"
+    weight: 0.7
+
+  - id: SIG-019
+    name: "array_map() with callback"
+    type: signature
+    severity: medium
+    pattern: '\barray_map\s*\(\s*["\x27]'
+    description: "Detects array_map() with string callback for code execution"
+    weight: 0.5
+
+  - id: SIG-020
+    name: "usort() with callback"
+    type: signature
+    severity: medium
+    pattern: '\busort\s*\('
+    description: "Detects usort() with custom comparison function"
+    weight: 0.4
+
+  - id: SIG-021
+    name: "backtick operator"
+    type: signature
+    severity: high
+    pattern: '`[^`]+`'
+    description: "Detects backtick operator for shell command execution"
+    weight: 0.7
+
+  - id: SIG-022
+    name: "extract() variable overwrite"
+    type: signature
+    severity: medium
+    pattern: '\bextract\s*\('
+    description: "Detects extract() which can overwrite variables"
+    weight: 0.4
+
+  - id: SIG-023
+    name: "parse_str() variable injection"
+    type: signature
+    severity: medium
+    pattern: '\bparse_str\s*\('
+    description: "Detects parse_str() which can inject variables"
+    weight: 0.4
+
+  - id: SIG-024
+    name: "mb_ereg_replace() /e modifier"
+    type: signature
+    severity: high
+    pattern: '\bmb_ereg_replace\s*\('
+    description: "Detects mb_ereg_replace() with potential code execution"
+    weight: 0.5
+
+  - id: SIG-025
+    name: "ReflectionFunction dynamic call"
+    type: signature
+    severity: high
+    pattern: '\bReflectionFunction\s*\('
+    description: "Detects ReflectionFunction used for dynamic invocation"
+    weight: 0.6
