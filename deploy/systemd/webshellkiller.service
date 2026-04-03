@@ -1,0 +1,16 @@
+[Unit]
+Description=WebShellKiller - PHP WebShell Detection and Monitoring
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/webshellKiller daemon /var/www/html
+WorkingDirectory=/opt/webshellKiller
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=webshellkiller
+
+[Install]
+WantedBy=multi-user.target
