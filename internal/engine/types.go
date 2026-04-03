@@ -35,13 +35,14 @@ func NewDetectionResult() DetectionResult {
 
 // RuleHit represents a single rule match
 type RuleHit struct {
-	RuleID      string `json:"rule_id"`
-	RuleName    string `json:"rule_name"`
-	RuleType    string `json:"rule_type"`
-	Severity    string `json:"severity"`
-	Description string `json:"description"`
-	MatchedLine int    `json:"matched_line"`
-	MatchedCode string `json:"matched_code"`
+	RuleID      string  `json:"rule_id"`
+	RuleName    string  `json:"rule_name"`
+	RuleType    string  `json:"rule_type"`
+	Severity    string  `json:"severity"`
+	Description string  `json:"description"`
+	MatchedLine int     `json:"matched_line"`
+	MatchedCode string  `json:"matched_code"`
+	Weight      float64 `json:"weight,omitempty"`
 }
 
 // Summary returns a human-readable summary of the rule hit

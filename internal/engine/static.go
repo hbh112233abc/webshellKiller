@@ -66,6 +66,7 @@ func (a *StaticAnalyzer) Detect(content []byte, filePath string) []RuleHit {
 					Description: rule.Description,
 					MatchedLine: lineNum + 1,
 					MatchedCode: strings.TrimSpace(line),
+					Weight:      rule.DefaultWeight(severityWeight(rule.Severity)),
 				})
 			}
 		}
