@@ -1,11 +1,12 @@
 rules:
   - id: STA-001
-    name: "Short PHP tag"
+    name: "Short PHP tag with execution"
     type: static
-    severity: medium
-    pattern: '<\?'
-    description: "Detects PHP short open tag which may indicate obfuscated entry"
-    weight: 0.3
+    severity: low
+    pattern: '<\?\s*(?:eval|assert|system|exec|passthru|shell_exec)\b'
+    description: "Detects PHP short open tag immediately followed by dangerous function"
+    enabled: false
+    weight: 0.1
 
   - id: STA-002
     name: "No HTML output"
@@ -13,7 +14,8 @@ rules:
     severity: low
     pattern: '^\s*<\?php\s*$'
     description: "PHP file with no HTML output may be a pure logic webshell"
-    weight: 0.2
+    enabled: false
+    weight: 0.05
 
   - id: STA-003
     name: "Error suppression"
@@ -83,8 +85,8 @@ rules:
     name: "Die/exit obfuscation"
     type: static
     severity: low
-    pattern: '\b(?:die|exit)\s*\('
-    description: "Detects die/exit used to suppress output after execution"
+    pattern: '\b(?:die|exit)\s*\(\s*(?:base64_decode|eval|gzinflate|str_rot13)'
+    description: "Detects die/exit wrapping obfuscated code to suppress output after execution"
     weight: 0.2
 
   - id: STA-012
